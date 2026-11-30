@@ -1,4 +1,4 @@
-# 硅碳键 · Alvin 的个人网站
+# 相成手记 · Alvin 的个人网站
 
 网站通过 GitHub Pages 发布，展示 Alvin 的 GitHub 项目、个人随笔和其他平台账号。
 

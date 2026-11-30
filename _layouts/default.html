@@ -17,7 +17,7 @@
   <meta property="og:url" content="{{ page.url | absolute_url }}">
   <meta property="og:image" content="{{ cover | absolute_url }}">
   <link rel="canonical" href="{{ page.url | absolute_url }}">
-  <link rel="icon" href="{{ '/assets/bond-icon.png' | relative_url }}" type="image/png">
+  <link rel="icon" href="{{ '/assets/xiangcheng-icon.png' | relative_url }}" type="image/png">
   <link rel="preload" href="{{ '/assets/fonts/noto-serif-sc.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="{{ '/assets/fonts/noto-sans-sc.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{{ '/style.css' | relative_url }}">
@@ -28,7 +28,7 @@
   <a class="skip" href="#main">跳到正文</a>
   <header class="topbar" id="top">
     <div class="wrap topbar-inner">
-      <a class="wordmark" href="{{ home }}" aria-label="{{ profile['名称'] | escape }}首页"><span class="mark" aria-hidden="true"><span class="mark-bond"></span></span>{{ profile['名称'] | escape }}</a>
+      <a class="wordmark" href="{{ home }}" aria-label="{{ profile['名称'] | escape }}首页"><span class="mark" aria-hidden="true"></span>{{ profile['名称'] | escape }}</a>
       <nav aria-label="主导航">
         <a href="{{ home }}#work">项目</a>
         <a href="{{ home }}#notes">随笔</a>
@@ -39,7 +39,7 @@
   {{ content }}
   <footer class="footer">
     <div class="wrap footer-inner">
-      <a class="wordmark" href="{{ home }}"><span class="mark" aria-hidden="true"><span class="mark-bond"></span></span>{{ profile['名称'] | escape }}</a>
+      <a class="wordmark" href="{{ home }}"><span class="mark" aria-hidden="true"></span>{{ profile['名称'] | escape }}</a>
       <p>{{ profile['副标题'] | escape }}</p>
     </div>
   </footer>
