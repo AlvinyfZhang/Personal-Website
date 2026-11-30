@@ -1,0 +1,18 @@
+url: "https://alvinyfzhang.github.io"
+baseurl: "/Personal-Website"
+lang: zh-CN
+markdown: kramdown
+collections:
+  notes:
+    output: true
+    permalink: /notes/:name.html
+defaults:
+  - scope:
+      path: ""
+      type: notes
+    values:
+      layout: note
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock

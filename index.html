@@ -1,0 +1,59 @@
+---
+layout: default
+permalink: /
+---
+{% assign profile = site.data.site %}
+{% assign works = site.notes | where: '精选', true | sort: '顺序' %}
+{% assign journal = site.notes | where: '笔记', true | sort: '顺序' %}
+<main id="main">
+  <section class="hero" aria-labelledby="hero-title">
+    <img class="hero-image" src="{{ profile['首图'] | relative_url }}" alt="" width="1536" height="1024" fetchpriority="high">
+    <div class="wrap hero-inner">
+      <p class="hero-label">{{ profile['副标题'] | escape }}</p>
+      <h1 id="hero-title">{{ profile['主标题上行'] | escape }}<br>{{ profile['主标题下行'] | escape }}</h1>
+      <p class="hero-summary">{{ profile['首页导语'] | escape }}</p>
+      <a class="hero-button" href="#work">浏览作品</a>
+    </div>
+  </section>
+
+  <section class="wrap works" id="work" aria-labelledby="work-title">
+    <h2 class="section-head" id="work-title">{{ profile['作品标题'] | escape }}</h2>
+    <div class="work-grid">
+      {% for note in works %}
+      <article>
+        <a class="work-card" href="{{ note.url | relative_url }}">
+          {% if note['封面'] %}
+            <div class="card-image"><img src="{{ note['封面'] | relative_url }}" alt="{{ note['图片说明'] | escape }}" loading="lazy"></div>
+          {% endif %}
+          <p class="card-label">{{ note['分类'] | escape }}</p>
+          <h3>{{ note.title | escape }}</h3>
+          <p>{{ note['摘要'] | escape }}</p>
+        </a>
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="notes-section" id="notes" aria-labelledby="notes-title">
+    <div class="wrap notes-layout">
+      <div>
+        <h2 id="notes-title">{{ profile['笔记标题'] | escape }}</h2>
+        <p class="section-summary">{{ profile['笔记导语'] | escape }}</p>
+      </div>
+      <ul class="note-list">
+        {% for note in journal %}
+          <li><a href="{{ note.url | relative_url }}"><span>{{ note.title | escape }}</span><span class="note-type">{{ note['分类'] | escape }}</span></a></li>
+        {% endfor %}
+      </ul>
+    </div>
+  </section>
+
+  <section class="wrap about" id="about" aria-labelledby="about-title">
+    <h2 id="about-title">{{ profile['关于标题'] | escape }}</h2>
+    <p>{{ profile['关于内容'] | escape }}</p>
+    {% if profile['关于补充'] and profile['关于补充'] != "" %}
+      <p class="about-status">{{ profile['关于补充'] | escape }}</p>
+    {% endif %}
+    <a class="text-link" href="#top">回到首页顶部</a>
+  </section>
+</main>
