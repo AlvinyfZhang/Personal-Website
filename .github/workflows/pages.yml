@@ -1,0 +1,72 @@
+name: Publish website
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./
+          destination: ./_site
+      - uses: actions/cache@v4
+        id: webfonts
+        with:
+          path: ${{ runner.temp }}/mountain-webfonts
+          key: mountain-webfonts-5026800714d0-woff2-v1
+      - uses: actions/setup-python@v5
+        if: steps.webfonts.outputs.cache-hit != 'true'
+        with:
+          python-version: '3.12'
+      - name: Build the complete open-source font fallbacks
+        if: steps.webfonts.outputs.cache-hit != 'true'
+        env:
+          FONT_SOURCE: https://raw.githubusercontent.com/google/fonts/5026800714d07231937d92eb4cceabf06e05d74e/ofl
+        run: |
+          set -euo pipefail
+          font_tmp="$(mktemp -d)"
+          font_out="$RUNNER_TEMP/mountain-webfonts"
+          mkdir -p "$font_out"
+          curl -fsSL --retry 3 "$FONT_SOURCE/notosanssc/NotoSansSC%5Bwght%5D.ttf" -o "$font_tmp/sans.ttf"
+          curl -fsSL --retry 3 "$FONT_SOURCE/notoserifsc/NotoSerifSC%5Bwght%5D.ttf" -o "$font_tmp/serif.ttf"
+          printf '%s  %s\n' \
+            a3041811a78c361b1de50f953c805e0244951c21c5bd412f7232ef0d899af0da "$font_tmp/sans.ttf" \
+            050080d9255a86808f2945bffac582b31ef32bc36411ce29563b4961670c66f9 "$font_tmp/serif.ttf" \
+            | sha256sum --check
+          python3 -m pip install 'fonttools==4.69.1' 'brotli==1.2.1'
+          python3 -m fontTools.ttLib.woff2 compress "$font_tmp/sans.ttf" -o "$font_out/noto-sans-sc-full.woff2" &
+          sans_job=$!
+          python3 -m fontTools.ttLib.woff2 compress "$font_tmp/serif.ttf" -o "$font_out/noto-serif-sc-full.woff2" &
+          serif_job=$!
+          wait "$sans_job"
+          wait "$serif_job"
+      - name: Add the font fallbacks to the public site
+        run: cp "$RUNNER_TEMP/mountain-webfonts/"*.woff2 _site/assets/fonts/
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./_site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: deployment

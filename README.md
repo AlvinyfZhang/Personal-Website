@@ -18,6 +18,6 @@
 
 ## 字体与托管
 
-标题使用 Noto Serif SC，正文使用 Noto Sans SC。字体在 `assets/fonts`，附有原始 SIL Open Font License 1.1 授权文本和完整字库。浏览器优先加载当前文案的常用字集。
+标题使用 Noto Serif SC，正文使用 Noto Sans SC。常用字集和原始 SIL Open Font License 1.1 授权文本在 `assets/fonts`。发布时，GitHub Actions 从固定的 Google Fonts GitHub 版本构建完整字库，并与页面一起托管。浏览器优先加载常用字集。
 
 网站使用 Jekyll 生成静态 HTML。若迁移到其他地址，可更新 `_config.yml` 的 `url` 和 `baseurl`，由新平台构建发布。
