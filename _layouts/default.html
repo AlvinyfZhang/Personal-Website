@@ -4,11 +4,13 @@
   {% assign profile = site.data.site %}
   {% assign description = page['摘要'] | default: profile['简介'] %}
   {% assign cover = page['封面'] | default: profile['首图'] %}
-  {% capture title %}{% if page.collection == 'notes' %}{{ page.title }} · {{ profile['名称'] }}{% else %}{{ profile['名称'] }} · 个人网站{% endif %}{% endcapture %}
+  {% capture title %}{% if page.collection == 'notes' %}{{ page.title }} · {{ profile['名称'] }}{% else %}{{ profile['名称'] }} · {{ profile['英文名'] }} 的个人网站{% endif %}{% endcapture %}
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#182523">
   <meta name="description" content="{{ description | escape }}">
+  <meta name="author" content="{{ profile['英文名'] | escape }}">
+  {% if page['示例'] %}<meta name="robots" content="noindex">{% endif %}
   <meta property="og:type" content="{% if page.collection == 'notes' %}article{% else %}website{% endif %}">
   <meta property="og:title" content="{{ title | escape }}">
   <meta property="og:description" content="{{ description | escape }}">
@@ -28,9 +30,9 @@
     <div class="wrap topbar-inner">
       <a class="wordmark" href="{{ home }}" aria-label="{{ profile['名称'] | escape }}首页"><span class="mark" aria-hidden="true"></span>{{ profile['名称'] | escape }}</a>
       <nav aria-label="主导航">
-        <a href="{{ home }}#work">作品</a>
-        <a href="{{ home }}#notes">笔记</a>
-        <a href="{{ home }}#about">关于</a>
+        <a href="{{ home }}#work">项目</a>
+        <a href="{{ home }}#notes">随笔</a>
+        <a href="{{ home }}#links">平台</a>
       </nav>
     </div>
   </header>

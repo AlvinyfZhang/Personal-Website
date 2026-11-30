@@ -5,6 +5,6 @@ layout: null
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>{{ '/' | absolute_url | xml_escape }}</loc></url>
   {% for note in site.notes %}
-  <url><loc>{{ note.url | absolute_url | xml_escape }}</loc></url>
+    {% unless note['示例'] %}<url><loc>{{ note.url | absolute_url | xml_escape }}</loc></url>{% endunless %}
   {% endfor %}
 </urlset>
