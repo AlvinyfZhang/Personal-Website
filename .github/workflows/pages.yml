@@ -20,10 +20,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
-      - uses: actions/jekyll-build-pages@v1
-        with:
-          source: ./
-          destination: ./_site
       - uses: actions/cache@v4
         id: webfonts
         with:
@@ -55,8 +51,12 @@ jobs:
           serif_job=$!
           wait "$sans_job"
           wait "$serif_job"
-      - name: Add the font fallbacks to the public site
-        run: cp "$RUNNER_TEMP/mountain-webfonts/"*.woff2 _site/assets/fonts/
+      - name: Stage font fallbacks for Jekyll
+        run: cp "$RUNNER_TEMP/mountain-webfonts/"*.woff2 assets/fonts/
+      - uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./
+          destination: ./_site
       - uses: actions/upload-pages-artifact@v3
         with:
           path: ./_site
