@@ -1,6 +1,6 @@
 @font-face {
   font-family: "Noto Serif SC";
-  src: url("assets/fonts/noto-serif-sc.woff2") format("woff2");
+  src: url("assets/fonts/noto-serif-sc.woff2?v=2") format("woff2");
   font-style: normal;
   font-weight: 200 900;
   font-display: swap;
@@ -14,7 +14,7 @@
 }
 @font-face {
   font-family: "Noto Sans SC";
-  src: url("assets/fonts/noto-sans-sc.woff2") format("woff2");
+  src: url("assets/fonts/noto-sans-sc.woff2?v=2") format("woff2");
   font-style: normal;
   font-weight: 100 900;
   font-display: swap;
@@ -56,7 +56,7 @@ h2 { font-size: clamp(1.9rem, calc(1.2rem + 3vw), 3.25rem); font-weight: 650; li
 .topbar { position: absolute; inset: 0 0 auto; z-index: 2; color: #f2f3ee; }
 .topbar-inner { min-height: var(--header-height); display: flex; align-items: center; justify-content: space-between; gap: .25rem clamp(.4rem, 2vw, 1rem); border-bottom: 1px solid #fff3; }
 .wordmark { display: inline-flex; align-items: center; gap: clamp(.4rem, 1vw, .6875rem); min-height: var(--touch-target); text-decoration: none; white-space: nowrap; font-family: var(--serif); font-weight: 700; font-size: clamp(1.04rem, calc(.94rem + .38vw), 1.2rem); letter-spacing: .12em; }
-.mark { display: inline-block; width: 28px; height: 28px; flex: none; background: currentColor; -webkit-mask: url("assets/guanxin-camera-mark.png") center / contain no-repeat; mask: url("assets/guanxin-camera-mark.png") center / contain no-repeat; }
+.mark { display: inline-block; width: 28px; height: 28px; flex: none; background: currentColor; -webkit-mask: url("assets/guanxin-neural-mark.png") center / contain no-repeat; mask: url("assets/guanxin-neural-mark.png") center / contain no-repeat; }
 nav { display: flex; gap: clamp(.2rem, 1.8vw, 2rem); }
 nav a { display: grid; place-items: center; min-width: var(--touch-target); min-height: var(--touch-target); text-decoration: none; font-size: .9375rem; letter-spacing: .1em; white-space: nowrap; }
 nav a:hover, .wordmark:hover, .note-list a:hover { text-decoration: underline; text-underline-offset: .34em; }
@@ -65,9 +65,8 @@ nav a:hover, .wordmark:hover, .note-list a:hover { text-decoration: underline; t
 .hero-image { z-index: -2; object-fit: cover; object-position: center 54%; }
 .hero::before { content: ""; z-index: -1; background: linear-gradient(90deg, #15221fe0 0%, #17232078 49%, #1926240f 92%), linear-gradient(180deg, #111e1b73, transparent 30%, #15221f32); }
 .hero-inner { padding-block: calc(var(--header-height) + clamp(1.75rem, 5vw, 4.25rem)) clamp(2.75rem, 6.25vw, 5.25rem); }
-.hero-label { display: flex; gap: 12px; align-items: center; margin-bottom: clamp(.9rem, 2vw, 1.45rem); color: #e2e9db; font-weight: 500; font-size: .9rem; letter-spacing: .24em; }
-.hero-label::before { content: ""; width: 25px; border-top: 1px solid #d0dbc8; }
 .hero h1 { max-width: 15em; font-weight: 650; font-size: var(--hero-title-size); line-height: 1.17; letter-spacing: .022em; }
+.hero h1::before { content: ""; display: block; width: 1.8rem; margin-bottom: clamp(1rem, 2vw, 1.5rem); border-top: 1px solid #d0dbc8; }
 .hero-summary { margin-top: clamp(1rem, 2vw, 1.625rem); max-width: 27em; color: #edf0e8; font-size: clamp(1rem, calc(.96rem + .25vw), 1.1rem); }
 .hero-button { display: inline-flex; margin-top: clamp(1.3rem, 2.6vw, 2.06rem); min-height: 3rem; align-items: center; padding: .52em 1.35em; border: 1px solid #e8ede17d; border-radius: 2px; background: #16231f45; color: #fff; font-size: .9375rem; letter-spacing: .08em; text-decoration: none; transition: background .2s, color .2s; }
 .hero-button:hover { background: #edf1e7; color: #202b25; }
