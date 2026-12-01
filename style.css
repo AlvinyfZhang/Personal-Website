@@ -56,7 +56,7 @@ h2 { font-size: clamp(1.9rem, calc(1.2rem + 3vw), 3.25rem); font-weight: 650; li
 .topbar { position: absolute; inset: 0 0 auto; z-index: 2; color: #f2f3ee; }
 .topbar-inner { min-height: var(--header-height); display: flex; align-items: center; justify-content: space-between; gap: .25rem clamp(.4rem, 2vw, 1rem); border-bottom: 1px solid #fff3; }
 .wordmark { display: inline-flex; align-items: center; gap: clamp(.4rem, 1vw, .6875rem); min-height: var(--touch-target); text-decoration: none; white-space: nowrap; font-family: var(--serif); font-weight: 700; font-size: clamp(1.04rem, calc(.94rem + .38vw), 1.2rem); letter-spacing: .12em; }
-.mark { display: inline-block; width: 30px; height: 30px; flex: none; background: currentColor; -webkit-mask: url("assets/guanxin-orbit-mark.png") center / contain no-repeat; mask: url("assets/guanxin-orbit-mark.png") center / contain no-repeat; }
+.mark { display: inline-block; width: 28px; height: 28px; flex: none; background: currentColor; -webkit-mask: url("assets/guanxin-camera-mark.png") center / contain no-repeat; mask: url("assets/guanxin-camera-mark.png") center / contain no-repeat; }
 nav { display: flex; gap: clamp(.2rem, 1.8vw, 2rem); }
 nav a { display: grid; place-items: center; min-width: var(--touch-target); min-height: var(--touch-target); text-decoration: none; font-size: .9375rem; letter-spacing: .1em; white-space: nowrap; }
 nav a:hover, .wordmark:hover, .note-list a:hover { text-decoration: underline; text-underline-offset: .34em; }
