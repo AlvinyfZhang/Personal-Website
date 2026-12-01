@@ -1,7 +1,7 @@
 # 编辑这些文字后提交到 main，首页会自动更新。
 名称: 观芯手记
 英文名: Alvin
-简介: 观芯手记是 Alvin 的个人网站，收录对 AI 的观察、GitHub 项目和个人随笔。
+简介: 观芯手记是 Alvin 的个人网站，收录对 AI 的观察、精选作品和个人随笔。
 副标题: AI 项目与个人随笔
 主标题上行: 山色未明，
 主标题下行: 万物将醒。
@@ -9,7 +9,7 @@
 首图: /assets/mountain.webp
 GitHub: https://github.com/AlvinyfZhang
 GitHub账号: "@AlvinyfZhang"
-作品标题: GitHub 项目
+作品标题: 精选作品
 笔记标题: 个人随笔
 笔记导语: 记下做项目和使用 AI 时遇到的问题，以及值得回看的想法。
 关于标题: 关于我

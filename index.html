@@ -10,32 +10,50 @@ permalink: /
     <div class="wrap hero-inner">
       <h1 id="hero-title">{{ profile['主标题上行'] | escape }}<br>{{ profile['主标题下行'] | escape }}</h1>
       <p class="hero-summary">{{ profile['首页导语'] | escape }}</p>
-      <a class="hero-button" href="#work">浏览项目</a>
+      <a class="hero-button" href="#work">浏览作品</a>
     </div>
   </section>
 
   <section class="wrap works" id="work" aria-labelledby="work-title">
-    <div class="section-head project-heading">
+    <div class="section-head">
       <h2 id="work-title">{{ profile['作品标题'] | escape }}</h2>
-      <a class="text-link" href="{{ profile['GitHub'] | escape }}?tab=repositories">查看公开仓库</a>
     </div>
+    {% assign projects = site.data.projects %}
+    {% if projects and projects.size > 0 %}
+    {% assign repository_hosts = 'github.com,gitlab.com,gitee.com,bitbucket.org,codeberg.org' | split: ',' %}
     <div class="work-grid">
-      {% for project in site.data.projects %}
+      {% for project in projects %}
+      {% assign cover = project['封面'] | strip %}
+      {% assign demo = project['演示链接'] | strip %}
+      {% assign scheme = demo | slice: 0, 8 | downcase %}
+      {% assign host = demo | split: '://' | last | split: '/' | first | split: '?' | first | split: '#' | first | split: ':' | first | downcase | remove_first: 'www.' %}
+      {% if scheme != 'https://' or repository_hosts contains host %}
+        {% assign demo = '' %}
+      {% endif %}
+      {% assign target = demo %}
+      {% assign action = '查看成品' %}
+      {% if target == empty and cover != empty %}
+        {% assign target = cover | relative_url %}
+        {% assign action = '查看大图' %}
+      {% endif %}
       <article>
-        <a class="work-card{% if project['封面'] and project['封面'] != empty %} work-card-with-cover{% endif %}" href="{{ project['链接'] | escape }}">
-          {% if project['封面'] and project['封面'] != empty %}
-            <div class="card-image"><img src="{{ project['封面'] | relative_url }}" alt="{{ project['图片说明'] | escape }}" loading="lazy"></div>
+        {% if target != empty %}<a class="work-card" href="{{ target | escape }}">{% else %}<div class="work-card">{% endif %}
+          {% if cover != empty %}
+            <div class="card-image"><img src="{{ cover | relative_url | escape }}" alt="{{ project['图片说明'] | default: project['名称'] | escape }}" loading="lazy"></div>
           {% endif %}
           <div class="work-copy">
-            <p class="card-label">{{ project['类别'] | escape }}</p>
+            {% if project['类别'] and project['类别'] != empty %}<p class="card-label">{{ project['类别'] | escape }}</p>{% endif %}
             <h3>{{ project['名称'] | escape }}</h3>
             <p class="project-summary">{{ project['简介'] | escape }}</p>
-            <span class="project-link">查看源码</span>
+            {% if target != empty %}<span class="project-link">{{ action }}</span>{% endif %}
           </div>
-        </a>
+        {% if target != empty %}</a>{% else %}</div>{% endif %}
       </article>
       {% endfor %}
     </div>
+    {% else %}
+    <p class="section-summary">作品正在整理中。</p>
+    {% endif %}
   </section>
 
   <section class="notes-section" id="notes" aria-labelledby="notes-title">

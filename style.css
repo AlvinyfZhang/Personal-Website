@@ -72,19 +72,15 @@ nav a:hover, .wordmark:hover, .note-list a:hover { text-decoration: underline; t
 .hero-button:hover { background: #edf1e7; color: #202b25; }
 .works { padding-block: var(--section-padding); }
 .section-head { margin-bottom: clamp(1.35rem, 3vw, 1.95rem); }
-.project-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1.5rem; }
-.project-heading .text-link { margin-top: 0; }
 .section-summary { color: var(--muted); }
 .section-label { color: var(--accent); font-size: .8125rem; font-weight: 650; letter-spacing: .19em; margin-bottom: 9px; }
-.work-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: clamp(1.65rem, 3.5vw, 2.5rem) clamp(1rem, 2.2vw, 1.5rem); }
+.work-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr)); gap: clamp(1.65rem, 3.5vw, 2.5rem) clamp(1rem, 2.2vw, 1.5rem); }
 .work-card { height: 100%; display: block; text-decoration: none; }
-.card-image { background: #415049; overflow: hidden; aspect-ratio: 3 / 2; }
-.card-image img { height: 100%; object-fit: cover; transition: transform .35s; }
-@media (hover: hover) and (pointer: fine) {
-  .work-card:hover img { transform: scale(1.045); }
-}
-.work-card:hover h3 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .26em; }
-.card-label { color: var(--accent); font-size: .875rem; margin-top: clamp(.75rem, 1.7vw, 1.06rem); letter-spacing: .08em; }
+.card-image { background: #e9eee8; aspect-ratio: 3 / 2; }
+.card-image img { height: 100%; object-fit: contain; }
+a.work-card:hover h3 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .26em; }
+.card-image + .work-copy { padding-top: clamp(.75rem, 1.7vw, 1.06rem); }
+.card-label { color: var(--accent); font-size: .875rem; letter-spacing: .08em; }
 .work-card h3 { font-size: clamp(1.4rem, calc(1.25rem + .7vw), 1.68rem); font-weight: 650; line-height: 1.25; margin: 4px 0 7px; }
 .project-summary { max-width: 26em; color: var(--muted); }
 .project-link { display: inline-block; margin-top: 1rem; color: var(--accent); font-weight: 600; text-decoration: underline; text-underline-offset: .24em; }
@@ -110,11 +106,6 @@ nav a:hover, .wordmark:hover, .note-list a:hover { text-decoration: underline; t
 .essay figure { margin: clamp(1.25rem, 4vw, 1.85rem) 0; overflow: hidden; background: #415049; }
 .essay figure img { aspect-ratio: 16 / 9; object-fit: cover; }
 .essay .essay-text p { margin-top: 1em; line-height: 1.95; }
-@media (min-width: 42.01rem) {
-  .work-grid > article:only-child .work-card-with-cover { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); align-items: center; gap: clamp(1.75rem, 5vw, 4rem); }
-  .work-grid > article:only-child .work-card-with-cover .card-label { margin-top: 0; }
-  .work-grid > article:only-child .work-card-with-cover h3 { font-size: clamp(1.6rem, 3.1vw, 2.5rem); }
-}
 @media (max-width: 42rem) {
   nav a { letter-spacing: .02em; }
   .hero-image { object-position: 59% center; }
